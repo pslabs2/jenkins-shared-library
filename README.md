@@ -8,19 +8,19 @@ Reusable Jenkins Pipeline steps extracted from
 | Path | Purpose | Parameters |
 | --- | --- | --- |
 | `vars/` | Jenkins shared-library steps callable from Pipelines. | See each step below. |
-| `resources/pods/` | Kubernetes Pod templates loaded by shared-library steps. | None. |
-| `tests/` | Groovy tests with a mocked Jenkins environment. | None. |
-| `README.md` | Setup, usage, layout, and test documentation. | None. |
-| `LICENSE` | MIT license terms. | None. |
+| `resources/pods/` | Kubernetes Pod templates loaded by shared-library steps. | - |
+| `tests/` | Groovy tests with a mocked Jenkins environment. | - |
+| `README.md` | Setup, usage, layout, and test documentation. | - |
+| `LICENSE` | MIT license terms. | - |
 | `vars/chatJenkinsCI.groovy` | Main declarative Pipeline for checkout, parallel CI, and publishing. | Optional: `frontendDir` (`frontend`), `backendDir` (`backend`), `registry` (`ghcr.io`), `credentialsId` (`ghcr-publish`), `images` (backend and frontend image/context pairs). |
 | `vars/nodeCI.groovy` | Runs npm install, lint, JUnit tests, and build in the frontend container. | Optional: `directory` (`frontend`), `container` (`frontend`). |
 | `vars/pythonCI.groovy` | Runs uv/ruff/pytest checks and builds the Python wheel. | Optional: `directory` (`backend`), `container` (`backend`). |
 | `vars/publishImages.groovy` | Starts Docker, logs into the registry, and publishes configured images. | Required: `registry`, `credentialsId`, `images` (each with `image` and `context`). Uses `TAG_NAME` or `GIT_COMMIT` from the environment for the tag. |
 | `vars/buildImage.groovy` | Builds one Docker image from a context with `--pull`. | Required: `image`, `tag`, `context`. |
 | `vars/pushImage.groovy` | Pushes an image tag and optionally pushes `latest`. | Required: `image`, `tag`. Optional: `latest` (defaults to false). |
-| `resources/pods/ci.yaml` | Frontend and backend containers for CI jobs. | None. |
-| `resources/pods/docker.yaml` | Docker CLI and loopback Docker-in-Docker containers for publishing. | None. |
-| `tests/stepsTest.groovy` | Unit-style tests for the Node, Python, and image shared steps. | None. |
+| `resources/pods/ci.yaml` | Frontend and backend containers for CI jobs. | - |
+| `resources/pods/docker.yaml` | Docker CLI and loopback Docker-in-Docker containers for publishing. | - |
+| `tests/stepsTest.groovy` | Unit-style tests for the Node, Python, and image shared steps. | - |
 
 ## Setup
 
