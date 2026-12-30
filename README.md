@@ -3,6 +3,25 @@
 Reusable Jenkins Pipeline steps extracted from
 [`chat-jenkins`](https://github.com/pslabs2/chat-jenkins/blob/2b723b557d1faf6fe6c3a44c16c3cc5fd3976887/Jenkinsfile).
 
+## Repository layout
+
+| Path | Purpose |
+| --- | --- |
+| `vars/` | Jenkins shared-library steps callable from Pipelines. |
+| `resources/pods/` | Kubernetes Pod templates loaded by shared-library steps. |
+| `tests/` | Groovy tests with a mocked Jenkins environment. |
+| `README.md` | Setup, usage, layout, and test documentation. |
+| `LICENSE` | MIT license terms. |
+| `vars/chatJenkinsCI.groovy` | Main declarative Pipeline for checkout, parallel CI, and publishing. |
+| `vars/nodeCI.groovy` | Runs npm install, lint, JUnit tests, and build in the frontend container. |
+| `vars/pythonCI.groovy` | Runs uv/ruff/pytest checks and builds the Python wheel. |
+| `vars/publishImages.groovy` | Starts Docker, logs into the registry, and publishes configured images. |
+| `vars/buildImage.groovy` | Builds one Docker image from a context with `--pull`. |
+| `vars/pushImage.groovy` | Pushes an image tag and optionally pushes `latest`. |
+| `resources/pods/ci.yaml` | Frontend and backend containers for CI jobs. |
+| `resources/pods/docker.yaml` | Docker CLI and loopback Docker-in-Docker containers for publishing. |
+| `tests/stepsTest.groovy` | Unit-style tests for the Node, Python, and image shared steps. |
+
 ## Setup
 
 Configure this repository as a Jenkins shared library named `jenkins-shared-library`.
